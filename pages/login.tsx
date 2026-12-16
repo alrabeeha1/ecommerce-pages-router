@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useRouter } from "next/router";
-import Head from "next/head";
+
+import PageHead from "../components/PageHead";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -16,10 +17,7 @@ export default function LoginPage() {
 
   return (
     <>
-      <Head>
-        <title>Login | MyShop</title>
-        <meta name="description" content="Login to your MyShop account." />
-      </Head>
+      <PageHead title="Login" description="Login to your MyShop account." />
 
       <div className="container my-5">
         <div className="card p-4 mx-auto" style={{ maxWidth: "400px" }}>

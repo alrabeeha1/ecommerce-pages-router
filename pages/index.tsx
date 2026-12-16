@@ -1,6 +1,4 @@
-
 import type { GetServerSideProps } from "next";
-import Head from "next/head";
 
 import FeaturedProducts from "../components/FeaturedProducts";
 import Banner from "../components/Banner";
@@ -8,6 +6,7 @@ import Offers from "../components/Offers";
 import CurrencySelector from "../components/CurrencySelector";
 import ServerCurrency from "../components/ServerCurrency";
 import RequestInfo from "../components/RequestInfo";
+import PageHead from "../components/PageHead";
 
 import { getFeaturedProducts } from "../services/productService";
 import type { Product } from "../types/product";
@@ -27,13 +26,10 @@ export default function Home({
 }: HomeProps) {
   return (
     <>
-      <Head>
-        <title>Home</title>
-        <meta
-          name="description"
-          content="Welcome to MyShop. Explore quality products at great prices."
-        />
-      </Head>
+      <PageHead
+        title="Home"
+        description="Welcome to MyShop. Explore quality products at great prices."
+      />
 
       <CurrencySelector />
       <Banner />

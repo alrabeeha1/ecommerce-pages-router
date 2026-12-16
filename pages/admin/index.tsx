@@ -1,12 +1,9 @@
-import Head from "next/head";
+import PageHead from "../../components/PageHead";
 
 export default function AdminPage() {
   return (
     <>
-      <Head>
-        <title>Admin Dashboard | MyShop</title>
-        <meta name="description" content="MyShop Admin Dashboard" />
-      </Head>
+      <PageHead title="Admin Dashboard" description="MyShop Admin Dashboard" />
 
       <div className="container my-5">
         <h1>Admin Dashboard</h1>

@@ -1,16 +1,14 @@
 import Link from "next/link";
-import Head from "next/head";
+
+import PageHead from "../components/PageHead";
 
 export default function AboutPage() {
   return (
     <>
-      <Head>
-        <title>About Us</title>
-        <meta
-          name="description"
-          content="Learn more about MyShop and our mission."
-        />
-      </Head>
+      <PageHead
+        title="About Us"
+        description="Learn more about MyShop and our mission."
+      />
 
       <section className="container my-5">
         <div className="text-center mb-5">

@@ -1,17 +1,13 @@
-
-import Head from "next/head";
+import PageHead from "../components/PageHead";
 import ContactForm from "../components/ContactForm";
 
 export default function ContactPage() {
   return (
     <>
-      <Head>
-        <title>Contact Us</title>
-        <meta
-          name="description"
-          content="Get in touch with the MyShop support team."
-        />
-      </Head>
+      <PageHead
+        title="Contact Us"
+        description="Get in touch with the MyShop support team."
+      />
 
       <section className="container my-5">
         <div className="text-center mb-5">
@@ -38,8 +34,8 @@ export default function ContactPage() {
             </p>
 
             <p className="text-muted mt-4">
-              Our support team is happy to assist you with
-              your shopping queries.
+              Our support team is happy to assist you with your shopping
+              queries.
             </p>
           </div>
 

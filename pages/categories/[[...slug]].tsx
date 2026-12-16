@@ -1,11 +1,10 @@
-
 import Link from "next/link";
-import Head from "next/head";
 import type { GetServerSideProps } from "next";
 
 import { getCategories, getProducts } from "../../services/productService";
 import ProductCard from "../../components/ProductCard";
 import type { Product } from "../../types/product";
+import PageHead from "../../components/PageHead";
 
 interface CategoriesPageProps {
   categories: string[];
@@ -22,9 +21,10 @@ export default function CategoryPage({
   if (!selectedCategory) {
     return (
       <>
-        <Head>
-          <title>Categories | MyShop</title>
-        </Head>
+        <PageHead
+          title="Categories"
+          description="Browse all product categories available at MyShop."
+        />
 
         <section className="container my-5">
           <h1 className="text-center mb-4">Shop by Category</h1>
@@ -37,9 +37,7 @@ export default function CategoryPage({
                   className="card p-4 text-center text-decoration-none"
                 >
                   <h4 className="text-capitalize text-dark">{category}</h4>
-                  <span className="text-primary">
-                    Explore Category →
-                  </span>
+                  <span className="text-primary">Explore Category →</span>
                 </Link>
               </div>
             ))}
@@ -56,14 +54,13 @@ export default function CategoryPage({
 
   return (
     <>
-      <Head>
-        <title>{selectedCategory} | MyShop</title>
-      </Head>
+      <PageHead
+        title={`${selectedCategory} Products`}
+        description={`Explore our ${selectedCategory} products at MyShop.`}
+      />
 
       <section className="container my-5">
-        <h1 className="text-center text-capitalize mb-4">
-          {selectedCategory}
-        </h1>
+        <h1 className="text-center text-capitalize mb-4">{selectedCategory}</h1>
 
         <Link href="/categories" className="btn btn-outline-primary mb-4">
           All Categories
@@ -105,8 +102,7 @@ export const getServerSideProps: GetServerSideProps<
   }
 
   const selectedCategory = categories.find(
-    (category) =>
-      category.toLowerCase() === slug[0].toLowerCase(),
+    (category) => category.toLowerCase() === slug[0].toLowerCase(),
   );
 
   if (!selectedCategory) {

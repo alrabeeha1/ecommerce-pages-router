@@ -1,10 +1,10 @@
 import Image from "next/image";
-import Head from "next/head";
 import type { GetServerSideProps } from "next";
 
 import { getProductById } from "../../services/productService";
 import AddToCartButton from "../../components/AddToCartButton";
 import type { Product } from "../../types/product";
+import PageHead from "../../components/PageHead";
 
 interface ProductDetailProps {
   product: Product;
@@ -13,10 +13,7 @@ interface ProductDetailProps {
 export default function ProductDetailPage({ product }: ProductDetailProps) {
   return (
     <>
-      <Head>
-        <title>{product.title}</title>
-        <meta name="description" content={product.description} />
-      </Head>
+      <PageHead title={product.title} description={product.description} />
 
       <section className="container my-5">
         <div className="row g-5 align-items-center">

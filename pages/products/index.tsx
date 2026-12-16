@@ -1,10 +1,10 @@
-
 import type { GetServerSideProps } from "next";
-import Head from "next/head";
 
-import { getProducts, getCategories } from "../../services/productService";
 import ProductList from "../../components/ProductList";
 import ProductsError from "../../components/ProductsError";
+import PageHead from "../../components/PageHead";
+
+import { getProducts, getCategories } from "../../services/productService";
 import type { Product } from "../../types/product";
 
 interface ProductsPageProps {
@@ -24,13 +24,10 @@ export default function ProductsPage({
 }: ProductsPageProps) {
   return (
     <>
-      <Head>
-        <title>Products</title>
-        <meta
-          name="description"
-          content="Explore our wide range of products and categories."
-        />
-      </Head>
+      <PageHead
+        title="Products"
+        description="Explore our wide range of products and categories at MyShop."
+      />
 
       {hasError ? (
         <ProductsError />
