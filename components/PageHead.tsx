@@ -8,7 +8,7 @@ interface PageHeadProps {
 export default function PageHead({ title, description }: PageHeadProps) {
   return (
     <Head>
-      <title>{title} | MyShop</title>
+      <title>{`${title} | MyShop`}</title>
       <meta name="description" content={description} />
     </Head>
   );

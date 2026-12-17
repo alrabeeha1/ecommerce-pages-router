@@ -1,6 +1,5 @@
 import { Product } from "../types/product";
-
-const API_URL = "https://dummyjson.com";
+import { get } from "./baseService";
 
 interface DummyProduct {
   id: number;
@@ -39,14 +38,7 @@ function mapProduct(item: DummyProduct): Product {
 
 // Fetch all products
 export async function getProducts(): Promise<Product[]> {
-  //   const response = await fetch(`${API_URL}/products`);
-  const response = await fetch(`${API_URL}/products?limit=0`);
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch products. Status: ${response.status}`);
-  }
-
-  const data: DummyProductsResponse = await response.json();
+  const data = await get<DummyProductsResponse>("/products?limit=0");
 
   return data.products.map(mapProduct);
 }
@@ -59,13 +51,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
 
 // Fetch categories
 export async function getCategories(): Promise<string[]> {
-  const response = await fetch(`${API_URL}/products/category-list`);
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch categories. Status: ${response.status}`);
-  }
-
-  return response.json();
+  return get<string[]>("/products/category-list");
 }
 
 // Fetch single product
@@ -74,33 +60,21 @@ export async function getProductById(id: number): Promise<Product | null> {
     return null;
   }
 
-  const response = await fetch(`${API_URL}/products/${id}`, {
-    cache: "no-store",
-  });
-
-  if (response.status === 404) {
-    return null;
-  }
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch product. Status: ${response.status}`);
-  }
-
-  const responseText = await response.text();
-
-  if (!responseText.trim()) {
-    return null;
-  }
-
   try {
-    const item: DummyProduct = JSON.parse(responseText);
+    const item = await get<DummyProduct>(`/products/${id}`, {
+      cache: "no-store",
+    });
 
     if (!item || !item.id) {
       return null;
     }
 
     return mapProduct(item);
-  } catch {
-    throw new Error("Product API returned invalid JSON.");
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("404")) {
+      return null;
+    }
+
+    throw error;
   }
 }
